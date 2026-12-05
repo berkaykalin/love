@@ -1,0 +1,44 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: #000;
+  overflow: hidden;
+}
+
+.scene {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 48%, #170303 0, #000 58%);
+}
+
+canvas {
+  width: min(100vw, 112.5vh);
+  height: min(100vh, 88.888vw);
+}
+
+button {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  border: 1px solid rgba(255, 196, 196, 0.35);
+  border-radius: 999px;
+  padding: 10px 16px;
+  color: #ffc4c4;
+  background: rgba(42, 4, 4, 0.78);
+  font: 600 13px system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+body:hover button,
+button:focus-visible {
+  opacity: 1;
+}
