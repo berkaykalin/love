@@ -3,22 +3,22 @@ import random
 import tkinter as tk
 import tkinter.font as tkfont
 
-#ayarlar
+        
 GENISLIK, YUKSEKLIK = 900, 800
 ARKA_PLAN = "#000000"
-OLCEK = 22                  # kalbin buyuklugu
-KURULUM_SURESI = 13         # kalbin dolma suresi (saniye)
-SATIR_ARALIGI = 17          # satirlar arasi mesafe
-BOSLUK = 7                  # kelimeler arasi en az bosluk
+OLCEK = 22                                    
+KURULUM_SURESI = 13                                       
+SATIR_ARALIGI = 17                                 
+BOSLUK = 7                                                
 PUNTOLAR = (8, 9, 9, 10, 10, 11)
 
 KIRMIZILAR = ["#ff1f1f", "#e01616", "#ff3b3b", "#d41414", "#ff5252", "#c91212"]
-PARLAMA = "#ffffff"         # kelime belirirken / parildarken gecen parlak beyaz
-HALE = "#ffc4c4"            # beyaz parlamanin etrafindaki isik hilesi
+PARLAMA = "#ffffff"                                                             
+HALE = "#ffc4c4"                                                      
 
-DERINLIK_1 = 2              # 3D kalinlik katmanlari
+DERINLIK_1 = 2                                      
 DERINLIK_2 = 4
-SALINIM_HIZI = 0.03         # 3D  hizi
+SALINIM_HIZI = 0.03                   
 
 KELIMELER = [
     "Seni seviyorum", "Seni çok seviyorum", "Sana aşığım", "Aşkım",
@@ -93,7 +93,7 @@ def tarama_araliklari(cerceve):
 
 def isik_hesapla(x, y, derinlik):
     """3D etkisi: kalp yastik gibi sisiyor, sol ustten isik geliyor."""
-    yukseklik = min(1.0, derinlik / 140)                      # kenar koyu, ic parlak
+    yukseklik = min(1.0, derinlik / 140)                                             
     parilti = 0
     for lx, ly in ((MERKEZ_X - 190, MERKEZ_Y - 150), (MERKEZ_X - 150, MERKEZ_Y + 20)):
         parilti = max(parilti, math.exp(-(math.hypot(x - lx, y - ly) / 130) ** 2))
@@ -145,7 +145,7 @@ def kalbi_doldur(olc):
                 if not adaylar:
                     break
                 if kalan < 160:
-                    secim = max(adaylar, key=lambda a: a[2])   # kalan boslugu doldur
+                    secim = max(adaylar, key=lambda a: a[2])                         
                 else:
                     secim = random.choice(adaylar)
                 secilen.append(secim)
@@ -156,7 +156,7 @@ def kalbi_doldur(olc):
             if n == 1:
                 bosluk = 0
             else:
-                bosluk = min(24, (bos - kullanilan) / (n - 1))   # iki kenara yasla
+                bosluk = min(24, (bos - kullanilan) / (n - 1))                     
             toplam = kullanilan + bosluk * (n - 1)
             x = sol + (bos - toplam) / 2
             for metin, punto, w in secilen:
@@ -164,7 +164,7 @@ def kalbi_doldur(olc):
                 x += w + bosluk
         ry += SATIR_ARALIGI
 
-    # Siralama + 3D isik
+                        
     for k in kelimeler:
         derinlik = min(math.hypot(k["x"] - px, k["y"] - py) for px, py in cerceve[::3])
         aci = math.atan2(k["x"] - MERKEZ_X, -(k["y"] - MERKEZ_Y)) % (2 * math.pi)
@@ -232,7 +232,7 @@ class Sahne:
         self.kare += 1
         k = self.kare
 
-        # siradaki kelimeleri goster
+                                    
         while self.sonraki < len(self.kelimeler) and self.kelimeler[self.sonraki]["zaman"] <= k:
             kelime = self.kelimeler[self.sonraki]
             for anahtar in ("id_arka2", "id_arka1", "id_hale", "id_on"):
@@ -243,11 +243,11 @@ class Sahne:
             self.parlat(kelime, 36)
             self.sonraki += 1
 
-        # kalp dolarken ve doldugunda rastgele kelimeler parildasin
+                                                                   
         if k > 40 and k % 4 == 0 and self.gorunenler:
             self.parlat(random.choice(self.gorunenler), random.randint(40, 70))
 
-        # parlama: once saf beyaz kalir, sonra yavasca kirmiziya doner
+                                                                      
         biten = []
         for anahtar, (kelime, baslangic, sure) in self.aktif.items():
             t = (k - baslangic) / sure
@@ -262,7 +262,7 @@ class Sahne:
         for anahtar in biten:
             del self.aktif[anahtar]
 
-        # 3D salinim: arka katmanlar kayarak kalbe kalinlik verir
+                                                                 
         if SALINIM_HIZI:
             s = math.sin(k * SALINIM_HIZI)
             for kelime in self.gorunenler:

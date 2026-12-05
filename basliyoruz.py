@@ -2,14 +2,14 @@ import math
 import random
 import pygame
 
-# ------------------------------------------------------------
-#  TeknoKodhane - BAŞLIYORUZ  (Instagram Reels boyutu: 430x764)
-#  Kurulum : pip install pygame
-#  Çıkış   : Esc      Baştan başlat : R
-# ------------------------------------------------------------
+                                                              
+                                                               
+                               
+                                       
+                                                              
 
 W, H = 430, 764
-STAGE_H = 430            # üst sahne yüksekliği (baloncuklar + havai fişek)
+STAGE_H = 430                                                              
 TEXT = "BAŞLIYORUZ"
 SUB = "@teknokodhane"
 FPS = 60
@@ -27,11 +27,11 @@ LINE_NUM = (71, 85, 105)
 TEXT_COL = (226, 232, 240)
 COLORS = [BLUE, PURPLE, GREEN, YELLOW, PINK]
 
-# Zamanlama (saniye)
-T_FLOAT = 2.5     # baloncuklar dağınık süzülür
-T_GATHER = 6.5    # birleşme süresi biter
-T_BANG = 7.6      # yazı tamamlanır, patlama!
-T_END = 15.5      # animasyon başa sarar (reels için döngü)
+                    
+T_FLOAT = 2.5                                  
+T_GATHER = 6.5                           
+T_BANG = 7.6                                 
+T_END = 15.5                                               
 
 pygame.init()
 screen = pygame.display.set_mode((W, H))
@@ -52,7 +52,7 @@ def scale(c, k):
     return (int(c[0] * k), int(c[1] * k), int(c[2] * k))
 
 
-# ---------- Arka plan ----------
+                                 
 def make_bg():
     s = pygame.Surface((W, H))
     s.fill(BG)
@@ -70,7 +70,7 @@ stars = [(random.uniform(0, W), random.uniform(0, STAGE_H), random.uniform(0, 6.
          for _ in range(45)]
 
 
-# ---------- Yazının hedef noktaları ----------
+                                               
 def build_targets():
     font = pygame.font.SysFont("arial", 50, bold=True)
     surf = font.render(TEXT, True, (255, 255, 255)).convert_alpha()
@@ -89,7 +89,7 @@ TX = sum(p[0] for p in targets) / len(targets)
 TY = sum(p[1] for p in targets) / len(targets)
 
 
-# ---------- Nesneler ----------
+                                
 class Bubble:
     def __init__(self, tx, ty):
         self.x = random.uniform(0, W)
@@ -101,8 +101,8 @@ class Bubble:
         self.r_draw = self.r
         self.color = random.choice(COLORS)
         self.phase = random.uniform(0, 6.28)
-        self.delay = random.uniform(0, 1.0)     # birleşmeye başlama gecikmesi
-        self.born = random.uniform(0, 1.6)      # ufak ufak belirme
+        self.delay = random.uniform(0, 1.0)                                   
+        self.born = random.uniform(0, 1.6)                         
         self.appear = 0.0
         self.ease = 0.0
 
@@ -168,7 +168,7 @@ class Spark:
         self.life -= dt
 
     def draw(self, surf):
-        if random.random() < 0.08:      # göz kırpma
+        if random.random() < 0.08:                  
             return
         k = clamp01(self.life / self.max)
         surf.fill(scale(self.color, k), (int(self.x), int(self.y), 2, 2))
@@ -213,7 +213,7 @@ class Ring:
                            (int(self.x), int(self.y)), int(self.r), 3)
 
 
-# ---------- Durum ----------
+                             
 bubbles, sparks, rockets, rings = [], [], [], []
 t = 0.0
 next_fw = 1.2
@@ -267,7 +267,7 @@ def bang():
     explode(W / 2, 70, GREEN)
 
 
-# ---------- Kod penceresi ----------
+                                     
 CODE = [
     [("// TeknoKodhane Yayında", GRAY)],
     [("const ", PURPLE), ("start", BLUE), (" = () => {", TEXT_COL)],
@@ -323,7 +323,7 @@ def draw_editor(fps_val):
     screen.set_clip(None)
 
 
-# ---------- Terminal ----------
+                                
 TERM_LINES = [
     (0.6, "$ node basliyoruz.js", TEXT_COL),
     (1.5, "> baloncuklar olusturuluyor...", BLUE),
@@ -361,7 +361,7 @@ def draw_terminal(tm):
     screen.set_clip(None)
 
 
-# ---------- Ana döngü ----------
+                                 
 reset()
 running = True
 while running:
@@ -379,7 +379,7 @@ while running:
     if t > T_END:
         reset()
 
-    # Havai fişek roketleri (patlamadan sonra final yoğunluğu)
+                                                              
     if t > next_fw:
         rockets.append(Rocket())
         next_fw = t + (random.uniform(0.25, 0.5) if t > T_BANG else random.uniform(1.2, 2.2))
@@ -387,7 +387,7 @@ while running:
     if t >= T_BANG and not banged:
         bang()
 
-    # --- sahneyi çiz (siyah zemin üstüne, izli) ---
+                                                    
     trail.fill((16, 16, 16), special_flags=pygame.BLEND_RGB_SUB)
 
     for r in rockets[:]:
@@ -411,7 +411,7 @@ while running:
         ring.draw(trail)
     rings = [r for r in rings if r.life > 0]
 
-    # Parlama (bloom): küçült-büyüt ve üstüne ekle
+                                                  
     glow = pygame.transform.smoothscale(
         pygame.transform.smoothscale(trail, (W // 6, STAGE_H // 6)), (W, STAGE_H))
 
@@ -430,21 +430,21 @@ while running:
     screen.blit(glow, (ox, oy), special_flags=pygame.BLEND_RGB_ADD)
     screen.blit(glow, (ox, oy), special_flags=pygame.BLEND_RGB_ADD)
 
-    # Alt yazı: patlamadan sonra yavaşça belirir
+                                                
 
     if banged:
         a = clamp01((t - T_BANG) / 0.8)
         sub_img.set_alpha(int(255 * a))
         screen.blit(sub_img, sub_img.get_rect(center=(W // 2, int(TY) + 55)))
 
-    # Beyaz parlama
+                   
     if flash > 0:
         flash = max(0.0, flash - dt * 2.5)
         flash_surf.set_alpha(int(150 * flash))
         screen.blit(flash_surf, (0, 0))
     screen.set_clip(None)
 
-    # --- alt kısım: kod penceresi + terminal ---
+                                                 
     scroll += 0.6
     if scroll >= TOTAL_H:
         scroll = 0.0
