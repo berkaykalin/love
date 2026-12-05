@@ -12,7 +12,7 @@ const wordSpacing = 7;
 const sizes = [8, 9, 9, 10, 10, 11];
 
 const words = [
-  "Seni seviyorum", "Seni çok seviyorum", "Sana aşığım", "Aşkım",
+  "Seni seviyorum", "Seni çok seviyorum", "Sana aşığım", "Aşkım", "Aşkımsın",
   "Canım benim", "Kalbimdesin", "Seni özledim", "Hayatımsın",
   "Sensiz olmaz", "Bir tanemsin", "Gönlümdesin", "Seni sevdim",
   "Sevgilim", "Güzelim", "Ruhum", "Nefesim", "Dünyamsın", "Sen benimsin",
@@ -155,15 +155,22 @@ function fillHeart() {
       while (true) {
         const remaining = rowWidth - used - wordSpacing * selected.length;
         const candidates = [];
-        for (const text of shuffle([...shuffle(words).slice(0, 10), ...shortWords])) {
+        const previousText = selected.length ? selected[selected.length - 1][0] : "";
+        const pool = previousText === "Aşkım"
+          ? ["Aşkımsın", ...shuffle(words).slice(0, 10), ...shortWords]
+          : [...shuffle(words).slice(0, 10), ...shortWords];
+        for (const text of shuffle(pool)) {
           const size = randomItem(sizes);
           const textWidth = measure(text, size);
           if (textWidth <= remaining) candidates.push([text, size, textWidth]);
         }
         if (!candidates.length) break;
-        const choice = remaining < 160
+        const adjacentLove = previousText === "Aşkım"
+          ? candidates.find(item => item[0] === "Aşkımsın")
+          : null;
+        const choice = adjacentLove || (remaining < 160
           ? candidates.reduce((best, item) => item[2] > best[2] ? item : best)
-          : randomItem(candidates);
+          : randomItem(candidates));
         selected.push(choice);
         used += choice[2];
       }
